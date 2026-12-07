@@ -1,11 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  imports: [],
-  template: `<h1>Hello, {{ title() }}</h1>`,
-  styles: []
+  template: ``
 })
-export class App {
-  protected readonly title = signal('ng-ui-components');
-}
+export class App {}
