@@ -1,4 +1,5 @@
 :root {
   --transition-duration: 0.2s;
   --transition-timing-function: ease-in-out;
+  --transition-base: var(--transition-duration) var(--transition-timing-function);
 }
