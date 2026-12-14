@@ -15,7 +15,7 @@ export class Tabs {
 
   public readonly activeId = linkedSignal(() => this.tabs()[0].id);
 
-  public click(tab: Tab): void {
+  public switch(tab: Tab): void {
     this.activeId.set(tab.id);
   }
 }

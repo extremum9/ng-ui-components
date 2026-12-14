@@ -26,7 +26,7 @@ export class TabTriggerBase {
   selector: 'button[appTabTrigger]',
   host: {
     type: 'button',
-    '(click)': 'tabs.click(tab)'
+    '(click)': 'tabs.switch(tab)'
   }
 })
 export class TabTriggerButton extends TabTriggerBase {}
@@ -34,7 +34,7 @@ export class TabTriggerButton extends TabTriggerBase {}
 @Directive({
   selector: 'a[appTabTrigger]',
   host: {
-    '(click)': 'tabs.click(tab)'
+    '(click)': 'tabs.switch(tab)'
   }
 })
 export class TabTriggerLink extends TabTriggerBase {}

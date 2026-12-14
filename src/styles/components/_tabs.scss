@@ -31,4 +31,17 @@
       border-color: var(--bs-border-color) var(--bs-border-color) var(--bs-body-bg);
     }
   }
+
+  &-panel {
+    display: none;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    &.active {
+      display: block;
+    }
+
+    &.show {
+      opacity: 1;
+    }
+  }
 }
