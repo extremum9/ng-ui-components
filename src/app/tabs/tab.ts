@@ -1,4 +1,4 @@
-import { computed, contentChild, Directive, inject } from '@angular/core';
+import { computed, contentChild, Directive, inject, input } from '@angular/core';
 
 import { TabContent } from './tab-content';
 import { Tabs } from './tabs';
@@ -14,7 +14,12 @@ export class Tab {
   public readonly id = `tab-${counter++}`;
   public readonly panelId = `${this.id}-panel`;
 
+  public readonly destroyOnHide = input<boolean>();
+
   public readonly contentTemplate = contentChild(TabContent);
 
   public readonly active = computed(() => this.tabs.activeId() === this.id);
+  public readonly presentInDom = computed(
+    () => !(this.destroyOnHide() ?? this.tabs.destroyOnHide()) || this.active()
+  );
 }

@@ -1,4 +1,4 @@
-import { contentChildren, Directive, linkedSignal } from '@angular/core';
+import { contentChildren, Directive, input, linkedSignal } from '@angular/core';
 
 import { Tab } from './tab';
 
@@ -11,6 +11,8 @@ import { Tab } from './tab';
   }
 })
 export class Tabs {
+  public readonly destroyOnHide = input(true);
+
   public readonly tabs = contentChildren(Tab);
 
   public readonly activeId = linkedSignal(() => this.tabs()[0].id);

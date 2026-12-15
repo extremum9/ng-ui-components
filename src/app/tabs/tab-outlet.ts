@@ -9,7 +9,7 @@ import { TabPanel } from './tab-panel';
   selector: '[appTabOutlet]',
   template: `
     @for (tab of tabs().tabs(); track tab) {
-      @if (tab.active()) {
+      @if (tab.presentInDom()) {
         <div [appTabPanel]="tab">
           <ng-container *ngTemplateOutlet="tab.contentTemplate()?.templateRef || null" />
         </div>
