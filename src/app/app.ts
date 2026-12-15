@@ -29,7 +29,6 @@ import { TabOutlet } from './tabs/tab-outlet';
         </ng-template>
       </ng-container>
     </div>
-
     <div [appTabOutlet]="tabs"></div>
   `,
   imports: [Tabs, Tab, TabContent, TabTriggerBase, TabTriggerButton, TabOutlet]
