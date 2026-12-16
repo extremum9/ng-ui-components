@@ -1,4 +1,4 @@
-import { computed, Directive, inject } from '@angular/core';
+import { computed, Directive, ElementRef, inject } from '@angular/core';
 
 import { Tab } from './tab';
 import { Tabs } from './tabs';
@@ -9,17 +9,22 @@ import { Tabs } from './tabs';
     '[id]': 'tab.id',
     class: 'tabs-tab',
     '[class.active]': 'tab.active()',
+    '[class.disabled]': 'tab.disabled()',
     role: 'tab',
     '[attr.tabindex]': 'tabindex()',
     '[attr.aria-selected]': 'tab.active()',
+    '[attr.aria-disabled]': 'tab.disabled()',
     '[attr.aria-controls]': 'tab.panelId'
   }
 })
 export class TabTriggerBase {
   protected readonly tabs = inject(Tabs);
-  protected readonly tab = inject(Tab);
+  public readonly tab = inject(Tab);
+  public readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
-  protected readonly tabindex = computed(() => (!this.tab.active() ? -1 : undefined));
+  protected readonly tabindex = computed(() =>
+    this.tab.disabled() || !this.tab.active() ? -1 : undefined
+  );
 }
 
 @Directive({

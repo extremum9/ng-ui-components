@@ -14,6 +14,7 @@ export class Tab {
   public readonly id = `tab-${counter++}`;
   public readonly panelId = `${this.id}-panel`;
 
+  public readonly disabled = input(false);
   public readonly destroyOnHide = input<boolean>();
 
   public readonly contentTemplate = contentChild(TabContent);
